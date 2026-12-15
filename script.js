@@ -1,183 +1,122 @@
-// ---------- render helpers ----------
-function el(tag, cls, html) {
-  const n = document.createElement(tag);
-  if (cls) n.className = cls;
-  if (html !== undefined) n.innerHTML = html;
-  return n;
+'use strict';
+
+const byId = id => document.getElementById(id);
+
+// Markup in data.js is trusted CV content. Search input is only used for comparisons.
+function entry(item, type = '') {
+  const row = document.createElement('li');
+  row.dataset.type = type;
+  const title = item.url
+    ? `<a href="${item.url}" target="_blank" rel="noopener">${item.title} <svg aria-hidden="true"><use href="#arrow"/></svg></a>`
+    : item.title;
+  const venue = item.venue ? `<span class="venue">${item.venue}</span>` : '';
+  const status = item.status ? `<span class="status">${item.status}</span>` : '';
+  const doi = item.doi ? `<a class="doi" href="https://doi.org/${item.doi}">${item.doi}</a>` : '';
+  row.innerHTML = `
+    <span class="date">${item.year || 'Working paper'}</span>
+    <div>
+      <p class="title">${title}</p>
+      <p class="meta">${item.authors || item.meta || item.org || ''}</p>
+      <p class="details">${venue}${status}${doi}${item.detail || item.task || ''}</p>
+    </div>`;
+  return row;
 }
 
-function renderPubs(mountId, items) {
-  const mount = document.getElementById(mountId);
-  items.forEach(item => {
-    const li = el('li', 'pubs__item');
-    li.appendChild(el('span', 'pubs__year', item.year));
-    const body = el('div', 'pubs__body');
-    body.appendChild(el('p', 'pubs__text', item.text));
-    const venue = el('p', 'pubs__venue', `<span>${item.venue}</span>${item.detail ? ' — ' + item.detail : ''}`);
-    body.appendChild(venue);
-    li.appendChild(body);
-    mount.appendChild(li);
-  });
-}
+const papers = [
+  ...JOURNAL_ARTICLES.map(item => ({ ...item, type: 'journal' })),
+  ...CONFERENCE_PAPERS.map(item => ({ ...item, type: 'conference' })),
+  ...WORKING_PAPERS.map(title => ({ title, type: 'working' }))
+].sort((a, b) => (b.year || 0) - (a.year || 0));
 
-function renderPlainList(mountId, items) {
-  const mount = document.getElementById(mountId);
-  items.forEach(t => mount.appendChild(el('li', 'pubs__plain-item', t)));
-}
-
-function renderProjects(mountId, items) {
-  const mount = document.getElementById(mountId);
-  items.forEach(p => {
-    const card = el('div', 'project');
-    card.appendChild(el('p', 'project__year', p.year));
-    card.appendChild(el('p', 'project__title', p.title));
-    card.appendChild(el('p', 'project__org', p.org));
-    card.appendChild(el('p', 'project__task', p.task));
-    mount.appendChild(card);
-  });
-}
-
-function renderTimeline(mountId, items) {
-  const mount = document.getElementById(mountId);
-  items.forEach(it => {
-    const li = el('li');
-    li.appendChild(el('span', 'timeline__year', it.year));
-    const div = el('div');
-    div.appendChild(el('p', 'timeline__title', it.title));
-    div.appendChild(el('p', 'timeline__meta', it.meta));
-    li.appendChild(div);
-    mount.appendChild(li);
-  });
-}
-
-renderPubs('journalList', JOURNAL_ARTICLES);
-renderPubs('confList', CONFERENCE_PAPERS);
-renderPlainList('wpList', WORKING_PAPERS);
-renderPubs('bookList', BOOKS);
-renderProjects('projYonsei', PROJECTS_YONSEI);
-renderProjects('projPersonal', PROJECTS_PERSONAL);
-renderPlainList('knowhowList', KNOWHOW);
-renderTimeline('awardList', AWARDS);
-renderTimeline('teachList', TEACHING);
-renderTimeline('talkList', TALKS);
-
-document.getElementById('year').textContent = new Date().getFullYear();
-
-// ---------- nav toggle (mobile) ----------
-const navToggle = document.getElementById('navToggle');
-const sidenav = document.getElementById('sidenav');
-const navBackdrop = document.getElementById('navBackdrop');
-
-function closeNav() {
-  sidenav.classList.remove('is-open');
-  navBackdrop.classList.remove('is-open');
-  navToggle.setAttribute('aria-expanded', 'false');
-  document.body.style.overflow = '';
-}
-function openNav() {
-  sidenav.classList.add('is-open');
-  navBackdrop.classList.add('is-open');
-  navToggle.setAttribute('aria-expanded', 'true');
-  document.body.style.overflow = 'hidden';
-}
-navToggle.addEventListener('click', () => {
-  sidenav.classList.contains('is-open') ? closeNav() : openNav();
-});
-navBackdrop.addEventListener('click', closeNav);
-sidenav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeNav();
+const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[^a-z0-9]+/g, '');
+const rows = papers.map(item => {
+  const row = entry(item, item.type);
+  byId('papers').append(row);
+  return { row, type: item.type, key: normalize(row.textContent + item.type) };
 });
 
-// ---------- active section highlight ----------
-const sections = document.querySelectorAll('main .section, main .hero');
-const navLinks = document.querySelectorAll('.sidenav__list a');
-const byHref = href => [...navLinks].find(a => a.getAttribute('href') === '#' + href);
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      navLinks.forEach(a => a.classList.remove('is-active'));
-      const link = byHref(entry.target.id);
-      if (link) link.classList.add('is-active');
+const search = byId('search');
+const filters = document.querySelectorAll('[data-filter]');
+let filter = 'all';
+function filterPapers(next = filter) {
+  filter = next;
+  filters.forEach(button => button.setAttribute('aria-pressed', button.dataset.filter === filter));
+  const terms = search.value.split(/\s+/).map(normalize);
+  let count = 0;
+  let hasStar = false;
+  for (const { row, key, type } of rows) {
+    row.hidden = (filter !== 'all' && type !== filter) || !terms.every(term => key.includes(term));
+    if (!row.hidden) {
+      count++;
+      if (row.textContent.includes('*')) hasStar = true;
     }
+  }
+  byId('count').textContent = count === 1 ? '1 paper' : count + ' papers';
+  byId('empty').hidden = count > 0;
+  byId('note').hidden = !hasStar;
+}
+filters.forEach(button => button.addEventListener('click', () => filterPapers(button.dataset.filter)));
+search.addEventListener('input', () => filterPapers());
+byId('reset').addEventListener('click', () => {
+  search.value = '';
+  filterPapers('all');
+  search.focus();
+});
+filterPapers();
+
+for (const [id, items] of Object.entries({
+  bookList: BOOKS, projYonsei: PROJECTS_YONSEI, projPersonal: PROJECTS_PERSONAL,
+  awardList: AWARDS, teachList: TEACHING, talkList: TALKS
+})) {
+  items.forEach(item => byId(id).append(entry(item)));
+}
+for (const line of KNOWHOW) {
+  const li = document.createElement('li');
+  li.innerHTML = line;
+  byId('knowhowList').append(li);
+}
+byId('year').textContent = new Date().getFullYear();
+
+// Both navigation disclosures close on selection, outside click, focus exit or Escape.
+const toggle = byId('toggle');
+const more = byId('more');
+const bar = document.querySelector('.bar');
+const expanded = button => button.getAttribute('aria-expanded') === 'true';
+function closeMenus() {
+  [toggle, more].forEach(button => button.setAttribute('aria-expanded', 'false'));
+}
+for (const button of [toggle, more]) {
+  button.addEventListener('click', () => button.setAttribute('aria-expanded', !expanded(button)));
+}
+document.addEventListener('click', event => {
+  if (!bar.contains(event.target) || event.target.closest('a')) closeMenus();
+});
+document.addEventListener('focusin', event => {
+  if (!bar.contains(event.target)) closeMenus();
+  else if (!event.target.closest('.more')) more.setAttribute('aria-expanded', 'false');
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && (expanded(more) || expanded(toggle))) {
+    const opener = expanded(more) ? more : toggle;
+    closeMenus();
+    opener.focus();
+  }
+});
+matchMedia('(max-width: 760px)').addEventListener('change', closeMenus);
+
+const sections = [...document.querySelectorAll('main > section')];
+const links = [...byId('nav').querySelectorAll('a')];
+let current;
+function highlightSection() {
+  const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const active = atEnd ? sections.at(-1) : sections.filter(s => s.getBoundingClientRect().top <= 110).pop();
+  if (!active || active === current) return;
+  current = active;
+  links.forEach(link => {
+    if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
   });
-}, { rootMargin: '-40% 0px -50% 0px' });
-sections.forEach(s => observer.observe(s));
-
-// ---------- hero control chart (signature element, quiet version) ----------
-(function drawControlChart() {
-  const mount = document.getElementById('heroChart');
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const W = 420, H = 64;
-  const n = 28;
-  const cl = H * 0.55;
-  const flagIndex = 21; // the one point the line quietly settles on
-
-  // deterministic pseudo-noise so the line looks the same on every load
-  const seed = [0.5,0.46,0.58,0.42,0.6,0.44,0.52,0.4,0.56,0.48,0.62,0.44,0.5,0.4,0.54,0.46,0.6,0.42,0.52,0.38,0.48,0.5,0.5,0.5,0.5,0.5,0.5,0.5];
-
-  let points = [];
-  for (let i = 0; i < n; i++) {
-    const x = (i / (n - 1)) * W;
-    let y = cl - (seed[i] - 0.5) * (H * 0.7);
-    points.push([x, y]);
-  }
-
-  const pathD = points.map((p, i) => (i === 0 ? 'M' : 'L') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ');
-
-  const svgns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(svgns, 'svg');
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.setAttribute('preserveAspectRatio', 'none');
-  svg.setAttribute('class', 'chart-svg');
-
-  const mk = (name, attrs) => {
-    const n2 = document.createElementNS(svgns, name);
-    Object.entries(attrs).forEach(([k, v]) => n2.setAttribute(k, v));
-    return n2;
-  };
-
-  const path = mk('path', { d: pathD, class: 'signal-path' });
-  svg.appendChild(path);
-
-  const flag = points[flagIndex];
-  svg.appendChild(mk('circle', { cx: flag[0], cy: flag[1], r: 2.6, class: 'signal-dot signal-dot--flag' }));
-
-  mount.appendChild(svg);
-
-  if (!prefersReducedMotion) {
-    const len = path.getTotalLength();
-    path.style.strokeDasharray = len;
-    path.style.strokeDashoffset = len;
-    requestAnimationFrame(() => {
-      path.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)';
-      path.style.strokeDashoffset = '0';
-    });
-    const dot = svg.querySelector('.signal-dot--flag');
-    dot.style.opacity = '0';
-    dot.style.transition = 'opacity .5s ease 1.4s';
-    requestAnimationFrame(() => { dot.style.opacity = '1'; });
-  }
-})();
-
-// ---------- scroll reveal for sections ----------
-(function revealOnScroll() {
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const targets = document.querySelectorAll('main .section');
-  if (prefersReducedMotion) {
-    targets.forEach(t => t.classList.add('is-visible'));
-    return;
-  }
-  targets.forEach(t => t.classList.add('reveal'));
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
-  targets.forEach(t => io.observe(t));
-})();
+}
+window.addEventListener('scroll', highlightSection, { passive: true });
+window.addEventListener('resize', highlightSection);
+highlightSection();

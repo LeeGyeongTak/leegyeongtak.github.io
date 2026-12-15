@@ -1,26 +1,48 @@
 // Structured CV data — edit this file to update site content.
-// Source: CV_GyeongTaek_Lee_2026_07
+// Earlier entries are from CV_GyeongTaek_Lee_2026_07.
 
 const JOURNAL_ARTICLES = [
-  { year: 2026, text: 'Choi, J., Lee, Y., Yun, E., &amp; <strong>Lee, G.&nbsp;T.*</strong> Sparse Probabilistic Splits for Tree Ensembles: A Tunable Regularizer for Stable Generalization on Tabular Data.', venue: 'IEEE Access', detail: '14, 7430–7442.' },
-  { year: 2025, text: 'Ji, Y.&nbsp;G., Kim, I.&nbsp;H., Shin, M.&nbsp;J., <strong>Lee, G.&nbsp;T.*</strong>, &amp; Jang, J.* Advanced Virtual Metrology using Distribution Alignment Loss for Practical Quality Control.', venue: 'International Journal of Production Research', detail: '1–19.' },
-  { year: 2025, text: 'Kwon, O., &amp; <strong>Lee, G.&nbsp;T.*</strong> A Predictive Model Based on Transformer with Statistical Feature Embedding in Manufacturing Sensor Dataset.', venue: 'International Journal of Computer Integrated Manufacturing', detail: '' },
-  { year: 2025, text: 'Kim, H., Choi, J., &amp; <strong>Lee, G.&nbsp;T.*</strong> A Fully Controllable UAV Using Curriculum Learning and Goal‑Conditioned Reinforcement Learning: From Straight Forward to Round Trip Missions.', venue: 'Drones', detail: '9(1), 2504‑446X.' },
-  { year: 2024, text: 'Xie, Y., Wang, T., Jeong, M.&nbsp;K., &amp; <strong>Lee, G.&nbsp;T.*</strong> Multi‑source Adaptive Thresholding AdaBoost with Application to Virtual Metrology.', venue: 'International Journal of Production Research', detail: '1–16.' },
-  { year: 2024, text: 'Choi, Y.&nbsp;J., <strong>Lee, G.&nbsp;T.</strong>, &amp; Kim, C.&nbsp;O.* SAFE: Unsupervised Image Feature Extraction Using Self‑Attention Based Feature Extraction Network.', venue: 'Expert Systems', detail: '' },
-  { year: 2024, text: '<strong>Lee, G.&nbsp;T.</strong>, Lim, H.&nbsp;G., Wang, T., Zhang, G., &amp; Jeong, M.&nbsp;K.* Double Bagging Trees with Weighted Sampling for Predictive Maintenance and Management of Etching Equipment.', venue: 'Journal of Process Control', detail: '135, 103175.' },
-  { year: 2023, text: '<strong>Lee, G.&nbsp;T.</strong>, Kim, K., &amp; Jang, J.* Real‑time Path Planning of Controllable UAVs by Subgoals Using Goal‑Conditioned Reinforcement Learning.', venue: 'Applied Soft Computing', detail: '146, 110660.' },
-  { year: 2023, text: '<strong>Lee, G.&nbsp;T.</strong>, &amp; Kim, K.* A Controllable Agent by Subgoals in Path Planning using Goal‑Conditioned Reinforcement Learning.', venue: 'IEEE Access', detail: '11, 33812–33825.' },
-  { year: 2023, text: '<strong>Lee, G.&nbsp;T.</strong>, &amp; Kim, K.* Abnormal Chamber Detection in the Etching Process Using Time‑series Data Augmentation and Soft Labeling.', venue: 'IEEE Sensors Journal', detail: '23(5), 5084–5093.' },
-  { year: 2023, text: '<strong>Lee, G.&nbsp;T.</strong>, Lim, H.&nbsp;G., &amp; Jang, J.* Sequential Residual Learning for Multistep Processes in Semiconductor Manufacturing.', venue: 'IEEE Transactions on Semiconductor Manufacturing', detail: '36(1), 37–44.' },
-  { year: 2023, text: 'Jang, J., &amp; <strong>Lee, G.&nbsp;T.*</strong> Decision Fusion Approach for Detecting Unknown Wafer Bin Map Patterns Based on a Deep Multitask Learning Model.', venue: 'Expert Systems With Applications', detail: '215, 119363.' },
-  { year: 2022, text: 'Lee, M.&nbsp;Y., Choi, Y.&nbsp;J., <strong>Lee, G.&nbsp;T.</strong>, Choi, J., &amp; Kim, C.&nbsp;O.* Attention Mechanism‑based Root Cause Analysis for Semiconductor Yield Enhancement Considering the Order of Manufacturing Processes.', venue: 'IEEE Transactions on Semiconductor Manufacturing', detail: '35(2), 282–290.' },
-  { year: 2021, text: '<strong>Lee, G.&nbsp;T.</strong>, Kim, C.&nbsp;O.*, &amp; Song, M. Semisupervised Sentiment Analysis Method for Online Text Reviews.', venue: 'Journal of Information Science', detail: '47(3), 387–403.' },
-  { year: 2021, text: '<strong>Lee, G.&nbsp;T.</strong>, &amp; Kim, C.&nbsp;O.* Autonomous Control of Combat Unmanned Aerial Vehicles to Evade Surface‑to‑Air Missiles Using Deep Reinforcement Learning.', venue: 'IEEE Access', detail: '8, 226724–226736.' },
+  {
+    year: 2026,
+    title: 'Cross-Component Representation Learning for Volatile Industrial Time Series Forecasting: Application to Furnace Process Monitoring',
+    authors: 'Seoung Hyung Nam, Youn Jae Choi, Seung Yeol Ryu, <strong>Gyeong Taek Lee</strong>, Chang Ouk Kim',
+    venue: 'IEEE Access',
+    doi: '10.1109/ACCESS.2026.3760048',
+    url: 'https://ieeexplore.ieee.org/abstract/document/11825309'
+  },
+  { year: 2026, authors: 'Choi, J., Lee, Y., Yun, E., &amp; <strong>Lee, G.&nbsp;T.*</strong>', title: 'Sparse Probabilistic Splits for Tree Ensembles: A Tunable Regularizer for Stable Generalization on Tabular Data', venue: 'IEEE Access', detail: '14, 7430–7442.' },
+  { year: 2025, authors: 'Ji, Y.&nbsp;G., Kim, I.&nbsp;H., Shin, M.&nbsp;J., <strong>Lee, G.&nbsp;T.*</strong>, &amp; Jang, J.*', title: 'Advanced Virtual Metrology using Distribution Alignment Loss for Practical Quality Control', venue: 'International Journal of Production Research', detail: '1–19.' },
+  { year: 2025, authors: 'Kwon, O., &amp; <strong>Lee, G.&nbsp;T.*</strong>', title: 'A Predictive Model Based on Transformer with Statistical Feature Embedding in Manufacturing Sensor Dataset', venue: 'International Journal of Computer Integrated Manufacturing', detail: '' },
+  { year: 2025, authors: 'Kim, H., Choi, J., &amp; <strong>Lee, G.&nbsp;T.*</strong>', title: 'A Fully Controllable UAV Using Curriculum Learning and Goal‑Conditioned Reinforcement Learning: From Straight Forward to Round Trip Missions', venue: 'Drones', detail: '9(1), 2504‑446X.' },
+  { year: 2024, authors: 'Xie, Y., Wang, T., Jeong, M.&nbsp;K., &amp; <strong>Lee, G.&nbsp;T.*</strong>', title: 'Multi‑source Adaptive Thresholding AdaBoost with Application to Virtual Metrology', venue: 'International Journal of Production Research', detail: '1–16.' },
+  { year: 2024, authors: 'Choi, Y.&nbsp;J., <strong>Lee, G.&nbsp;T.</strong>, &amp; Kim, C.&nbsp;O.*', title: 'SAFE: Unsupervised Image Feature Extraction Using Self‑Attention Based Feature Extraction Network', venue: 'Expert Systems', detail: '' },
+  { year: 2024, authors: '<strong>Lee, G.&nbsp;T.</strong>, Lim, H.&nbsp;G., Wang, T., Zhang, G., &amp; Jeong, M.&nbsp;K.*', title: 'Double Bagging Trees with Weighted Sampling for Predictive Maintenance and Management of Etching Equipment', venue: 'Journal of Process Control', detail: '135, 103175.' },
+  { year: 2023, authors: '<strong>Lee, G.&nbsp;T.</strong>, Kim, K., &amp; Jang, J.*', title: 'Real‑time Path Planning of Controllable UAVs by Subgoals Using Goal‑Conditioned Reinforcement Learning', venue: 'Applied Soft Computing', detail: '146, 110660.' },
+  { year: 2023, authors: '<strong>Lee, G.&nbsp;T.</strong>, &amp; Kim, K.*', title: 'A Controllable Agent by Subgoals in Path Planning using Goal‑Conditioned Reinforcement Learning', venue: 'IEEE Access', detail: '11, 33812–33825.' },
+  { year: 2023, authors: '<strong>Lee, G.&nbsp;T.</strong>, &amp; Kim, K.*', title: 'Abnormal Chamber Detection in the Etching Process Using Time‑series Data Augmentation and Soft Labeling', venue: 'IEEE Sensors Journal', detail: '23(5), 5084–5093.' },
+  { year: 2023, authors: '<strong>Lee, G.&nbsp;T.</strong>, Lim, H.&nbsp;G., &amp; Jang, J.*', title: 'Sequential Residual Learning for Multistep Processes in Semiconductor Manufacturing', venue: 'IEEE Transactions on Semiconductor Manufacturing', detail: '36(1), 37–44.' },
+  { year: 2023, authors: 'Jang, J., &amp; <strong>Lee, G.&nbsp;T.*</strong>', title: 'Decision Fusion Approach for Detecting Unknown Wafer Bin Map Patterns Based on a Deep Multitask Learning Model', venue: 'Expert Systems With Applications', detail: '215, 119363.' },
+  { year: 2022, authors: 'Lee, M.&nbsp;Y., Choi, Y.&nbsp;J., <strong>Lee, G.&nbsp;T.</strong>, Choi, J., &amp; Kim, C.&nbsp;O.*', title: 'Attention Mechanism‑based Root Cause Analysis for Semiconductor Yield Enhancement Considering the Order of Manufacturing Processes', venue: 'IEEE Transactions on Semiconductor Manufacturing', detail: '35(2), 282–290.' },
+  { year: 2021, authors: '<strong>Lee, G.&nbsp;T.</strong>, Kim, C.&nbsp;O.*, &amp; Song, M.', title: 'Semisupervised Sentiment Analysis Method for Online Text Reviews', venue: 'Journal of Information Science', detail: '47(3), 387–403.' },
+  { year: 2021, authors: '<strong>Lee, G.&nbsp;T.</strong>, &amp; Kim, C.&nbsp;O.*', title: 'Autonomous Control of Combat Unmanned Aerial Vehicles to Evade Surface‑to‑Air Missiles Using Deep Reinforcement Learning', venue: 'IEEE Access', detail: '8, 226724–226736.' },
 ];
 
 const CONFERENCE_PAPERS = [
-  { year: 2026, text: 'Joo, H., &amp; <strong>Lee, G.&nbsp;T.*</strong> Deep Supervised Contrastive Learning of Pitch Contours for Robust Pitch Accent Classification in Seoul Korean.', venue: 'Proc. 64th Annual Meeting of the Association for Computational Linguistics (Vol. 1: Long Papers)', detail: 'pp. 39602–39621. Oral. SAC Highlight Award.' },
+  {
+    year: 2027,
+    title: 'Auditing Retrieval-Gold Provenance in Knowledge-Grounded Question Answering Benchmarks',
+    authors: 'Hyeonmin Kim, <strong>GyeongTaek Lee</strong>',
+    venue: 'EACL 2027 Findings',
+    status: 'Accepted'
+  },
+  {
+    year: 2027,
+    title: 'Boundary-Aware Multi-Scale Contrastive Learning for Long-Tailed Pitch Classification in Seoul Korean',
+    authors: 'Hyunjung Joo, <strong>GyeongTaek Lee</strong>',
+    venue: 'EACL 2027 Findings',
+    status: 'Accepted'
+  },
+  { year: 2026, authors: 'Joo, H., &amp; <strong>Lee, G.&nbsp;T.*</strong>', title: 'Deep Supervised Contrastive Learning of Pitch Contours for Robust Pitch Accent Classification in Seoul Korean', url: 'https://aclanthology.org/2026.acl-long.1838/', venue: 'Proc. 64th Annual Meeting of the Association for Computational Linguistics (Vol. 1: Long Papers)', detail: 'pp. 39602–39621. Oral. SAC Highlight Award.' },
 ];
 
 const WORKING_PAPERS = [
@@ -31,9 +53,9 @@ const WORKING_PAPERS = [
 ];
 
 const BOOKS = [
-  { year: 2021, text: '<strong>Lee, G.&nbsp;T.</strong>, Park, I.&nbsp;S., &amp; Choi, Y.&nbsp;J. Deep Reinforcement Learning using R without Package.', venue: 'BJ Public', detail: '' },
-  { year: 2021, text: '<strong>Lee, G.&nbsp;T.</strong>, Park, H.&nbsp;K., Kim, S.&nbsp;J., Sin, H.&nbsp;C., Sim, E.&nbsp;S., Lee, S.&nbsp;H., Jang, Y.&nbsp;E., Jeon, J.&nbsp;S., &amp; Jo, M.&nbsp;H. A Collection of PyTorch Deep Learning Project Learning Line by Line.', venue: 'BJ Public', detail: '' },
-  { year: 2020, text: '<strong>Lee, G.&nbsp;T.</strong>, Bang, S.&nbsp;S., &amp; Ahn, S.&nbsp;J. Python Deep Learning PyTorch.', venue: 'Infopub', detail: '' },
+  { year: 2021, authors: '<strong>Lee, G.&nbsp;T.</strong>, Park, I.&nbsp;S., &amp; Choi, Y.&nbsp;J.', title: 'Deep Reinforcement Learning using R without Package', venue: 'BJ Public', detail: '' },
+  { year: 2021, authors: '<strong>Lee, G.&nbsp;T.</strong>, Park, H.&nbsp;K., Kim, S.&nbsp;J., Sin, H.&nbsp;C., Sim, E.&nbsp;S., Lee, S.&nbsp;H., Jang, Y.&nbsp;E., Jeon, J.&nbsp;S., &amp; Jo, M.&nbsp;H.', title: 'A Collection of PyTorch Deep Learning Project Learning Line by Line', venue: 'BJ Public', detail: '' },
+  { year: 2020, authors: '<strong>Lee, G.&nbsp;T.</strong>, Bang, S.&nbsp;S., &amp; Ahn, S.&nbsp;J.', title: 'Python Deep Learning PyTorch', venue: 'Infopub', detail: '' },
 ];
 
 const PROJECTS_YONSEI = [
